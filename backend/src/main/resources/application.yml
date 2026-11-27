@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: remart-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/remart?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 50MB
+
+remart:
+  admin-key: ${ADMIN_KEY:poco-admin-2026}
+  upload-dir: ./uploads
+  gemini:
+    free-key: ${GEMINI_API_KEY:}
+    paid-key: ${GEMINI_PAID_API_KEY:}
+    free-model: gemini-3.1-flash-lite
+    paid-model: gemini-2.5-flash
+  google-client-id: ${GOOGLE_CLIENT_ID:491630337951-ir9a0tpp4edsspiikphgebaknunuhtju.apps.googleusercontent.com}
+  moderation-required: ${MODERATION_REQUIRED:false}
